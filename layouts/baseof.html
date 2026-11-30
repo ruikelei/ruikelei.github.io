@@ -5,7 +5,7 @@
 </head>
 <body>
   {{ partial "header.html" . }}
-  <main class="container">
+  <main class="{{ if and (eq .Kind "page") (eq .Section "posts") }}container-post{{ else }}container{{ end }}">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}

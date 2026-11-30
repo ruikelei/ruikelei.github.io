@@ -1,7 +1,18 @@
 {{ define "main" }}
+{{ $isPost := eq .Section "posts" }}
+{{ $toc := .TableOfContents }}
+{{ $hasToc := ne ($toc | plainify | strings.TrimSpace) "" }}
+{{ $sidebar := and $isPost $hasToc }}
+{{ if $sidebar }}<div class="post-layout">{{ end }}
+{{ if $sidebar }}
+<aside class="toc-sidebar">
+  <p class="toc-sidebar-title">目录</p>
+  {{ $toc }}
+</aside>
+{{ end }}
 <article class="post">
   <header class="post-header">
-    {{ if eq .Section "posts" }}
+    {{ if $isPost }}
     <div class="post-meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2006 年 1 月 2 日" }}</time>
       <span class="dot">·</span>
@@ -15,20 +26,52 @@
     </div>
     {{ end }}
   </header>
-  {{ if eq .Section "posts" }}
+  {{ if $sidebar }}
   <details class="toc">
     <summary>本文目录</summary>
-    {{ .TableOfContents }}
+    {{ $toc }}
   </details>
   {{ end }}
   <div class="content">
     {{ .Content }}
   </div>
-  {{ if eq .Section "posts" }}
+  {{ if $isPost }}
   <nav class="post-nav">
     {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
     {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
   </nav>
   {{ end }}
 </article>
+{{ if $sidebar }}
+<div class="post-spacer" aria-hidden="true"></div>
+</div>
+<script>
+(function () {
+  var links = document.querySelectorAll('.toc-sidebar a');
+  if (!links.length) return;
+  var map = {};
+  links.forEach(function (a) {
+    var id = decodeURIComponent(a.getAttribute('href') || '').slice(1);
+    map[id] = a;
+  });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.content h2[id], .content h3[id]'));
+  function update() {
+    var cur = heads[0];
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 120) cur = heads[i]; else break;
+    }
+    links.forEach(function (a) { a.classList.remove('active'); });
+    var a = cur && map[cur.id];
+    if (a) {
+      a.classList.add('active');
+      var box = document.querySelector('.toc-sidebar');
+      var r = a.getBoundingClientRect(), br = box.getBoundingClientRect();
+      if (r.top < br.top + 20 || r.bottom > br.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  document.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+{{ end }}
 {{ end }}
