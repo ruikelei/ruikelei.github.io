@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <svg class="spark" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+          <line x1="16" y1="4" x2="16" y2="28"/>
+          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
+          <line x1="5.6" y1="22" x2="26.4" y2="10"/>
+        </g>
+      </svg>
+      <span>{{ site.Title }}</span>
+    </a>
+    <nav class="site-nav">
+      <a href="{{ site.Home.RelPermalink }}">首页</a>
+      <a href="{{ "posts/" | relURL }}">文章</a>
+      <a href="{{ "tags/" | relURL }}">标签</a>
+      <a href="{{ "about/" | relURL }}">关于</a>
+    </nav>
+  </div>
+</header>

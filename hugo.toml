@@ -1,0 +1,29 @@
+baseURL = 'https://ruikelei-cmyk.github.io/'
+locale = 'zh-cn'
+defaultContentLanguage = 'zh-cn'
+title = '技术手记'
+hasCJKLanguage = true
+enableEmoji = true
+
+[pagination]
+pagerSize = 8
+
+[taxonomies]
+tag = 'tags'
+
+[params]
+author = 'Ruike Lei'
+tagline = '记录代码、思考与学习的痕迹'
+description = '一个关于技术博客与学习心得的个人网站'
+heroTitle = '把学到的，写下来。'
+
+[markup]
+[markup.highlight]
+noClasses = true
+style = 'monokai'
+lineNos = false
+[markup.goldmark.renderer]
+unsafe = true
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3

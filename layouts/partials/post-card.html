@@ -1,0 +1,14 @@
+<article class="post-card">
+  <a href="{{ .RelPermalink }}">
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2006-01-02" }}</time>
+      {{ with .GetTerms "tags" }}
+      <span class="dot">·</span>
+      {{ range first 3 . }}<span class="tag">{{ .LinkTitle }}</span>{{ end }}
+      {{ end }}
+    </div>
+    <h3>{{ .Title }}</h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 100 }}{{ end }}</p>
+    <span class="read-more">阅读全文 →</span>
+  </a>
+</article>

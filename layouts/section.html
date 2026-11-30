@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>全部文章</h1>
+  <p>共 {{ len .RegularPages }} 篇</p>
+</header>
+{{ range .Paginator.Pages }}
+  {{ partial "post-card.html" . }}
+{{ end }}
+{{ partial "pagination.html" . }}
+{{ end }}

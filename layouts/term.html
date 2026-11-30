@@ -1,0 +1,9 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1><span class="hash">#</span> {{ .Title }}</h1>
+  <p>{{ len .Pages }} 篇文章</p>
+</header>
+{{ range .Pages }}
+  {{ partial "post-card.html" . }}
+{{ end }}
+{{ end }}

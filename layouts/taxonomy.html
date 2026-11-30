@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>标签</h1>
+  <p>按主题浏览所有文章</p>
+</header>
+<div class="tag-cloud">
+  {{ range .Data.Terms.ByCount }}
+  <a class="tag-pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="count">{{ .Count }}</span></a>
+  {{ end }}
+</div>
+{{ end }}
