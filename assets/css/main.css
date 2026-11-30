@@ -527,8 +527,8 @@ sup a { text-decoration: none; }
   font-weight: 600;
 }
 
-/* 中等宽度：收成左缘细标签条，悬停滑出浮层 */
-@media (min-width: 1024px) and (max-width: 1359px) {
+/* 桌面宽度：一律收成左缘细标签条，悬停滑出浮层 */
+@media (min-width: 1024px) {
   .toc-sidebar {
     left: 8px;
     width: 34px;
