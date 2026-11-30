@@ -474,36 +474,27 @@ pre.mermaid {
 .footnotes a { word-break: break-all; }
 sup a { text-decoration: none; }
 
-/* ---------- 文章页左侧目录 ---------- */
+/* ---------- 文章页左侧目录（贴屏幕左缘，不挤压正文） ---------- */
 .container-post {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-.post-layout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 760px);
-  gap: 0 44px;
-  justify-content: center;
-}
-
+.post-layout { display: block; }
+.post-layout .post { max-width: 760px; margin: 0 auto; }
 .post-spacer { display: none; }
 
-@media (min-width: 1360px) {
-  .post-layout { grid-template-columns: 220px minmax(0, 760px) 220px; }
-  .post-spacer { display: block; }
-}
-
 .toc-sidebar {
-  position: sticky;
-  top: 88px;
-  align-self: start;
-  max-height: calc(100vh - 120px);
+  position: fixed;
+  left: 24px;
+  top: 110px;
+  z-index: 5;
+  width: 230px;
+  max-height: calc(100vh - 140px);
   overflow-y: auto;
   scrollbar-width: thin;
-  padding: 56px 0 24px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -536,14 +527,52 @@ sup a { text-decoration: none; }
   font-weight: 600;
 }
 
+/* 中等宽度：收成左缘细标签条，悬停滑出浮层 */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .toc-sidebar {
+    left: 8px;
+    width: 34px;
+    max-height: 110px;
+    padding: 14px 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: width 0.25s ease, box-shadow 0.25s ease;
+  }
+  .toc-sidebar::before {
+    content: "目 录";
+    display: block;
+    writing-mode: vertical-lr;
+    margin: 0 auto;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+  .toc-sidebar > * {
+    opacity: 0;
+    visibility: hidden;
+    min-width: 236px;
+    transition: opacity 0.2s ease;
+  }
+  .toc-sidebar:hover {
+    width: 272px;
+    max-height: calc(100vh - 140px);
+    padding: 14px 12px;
+    overflow-y: auto;
+    box-shadow: 0 10px 34px rgba(61, 57, 41, 0.14);
+  }
+  .toc-sidebar:hover::before { display: none; }
+  .toc-sidebar:hover > * { opacity: 1; visibility: visible; }
+}
+
 /* 宽屏隐藏文内折叠目录，窄屏隐藏侧栏 */
 @media (min-width: 1024px) {
   .post-layout .toc { display: none; }
 }
 
 @media (max-width: 1023px) {
-  .post-layout { display: block; }
-  .toc-sidebar, .post-spacer { display: none; }
+  .toc-sidebar { display: none; }
 }
 
 /* ---------- 移动端 ---------- */
