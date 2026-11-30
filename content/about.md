@@ -16,6 +16,6 @@ draft = false
 
 ## 联系我
 
-- GitHub：[ruikelei-cmyk](https://github.com/ruikelei-cmyk)
+- GitHub：[ruikelei](https://github.com/ruikelei)
 
 > 把学到的，写下来。

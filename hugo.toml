@@ -1,7 +1,7 @@
-baseURL = 'https://ruikelei-cmyk.github.io/'
+baseURL = 'https://ruikelei.github.io/'
 locale = 'zh-cn'
 defaultContentLanguage = 'zh-cn'
-title = '技术手记'
+title = 'KK infra'
 hasCJKLanguage = true
 enableEmoji = true
 
