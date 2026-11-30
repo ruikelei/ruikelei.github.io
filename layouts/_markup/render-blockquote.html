@@ -1,0 +1,11 @@
+{{- /* GitHub/Obsidian 风格标注框渲染 */ -}}
+{{- if .AlertType -}}
+  {{- $zh := dict "Note" "备注" "Tip" "提示" "Important" "要点" "Warning" "注意" "Caution" "警告" -}}
+  {{- $title := index $zh (string .AlertTitle) | default .AlertTitle -}}
+  <div class="callout callout-{{ .AlertType }}">
+    <p class="callout-title">{{ $title }}</p>
+    {{ .Text }}
+  </div>
+{{- else -}}
+  <blockquote>{{ .Text }}</blockquote>
+{{- end -}}

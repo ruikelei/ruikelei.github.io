@@ -24,6 +24,11 @@ style = 'monokai'
 lineNos = false
 [markup.goldmark.renderer]
 unsafe = true
+[markup.goldmark.extensions.passthrough]
+enabled = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
 [markup.tableOfContents]
 startLevel = 2
 endLevel = 3

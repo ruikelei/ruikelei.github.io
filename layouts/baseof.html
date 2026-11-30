@@ -9,5 +9,27 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{ if .Params.math }}{{ partial "math.html" . }}{{ end }}
+  {{ if .Store.Get "hasMermaid" }}
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: dark ? {
+        background: '#262624', primaryColor: '#30302E', primaryTextColor: '#E8E5DA',
+        primaryBorderColor: '#D97757', lineColor: '#A8A29A', secondaryColor: '#3D3D3A',
+        tertiaryColor: '#2C2C2A', textColor: '#E8E5DA',
+        fontFamily: '-apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+      } : {
+        background: '#FAF9F5', primaryColor: '#F0EEE6', primaryTextColor: '#3D3929',
+        primaryBorderColor: '#D97757', lineColor: '#87816F', secondaryColor: '#FAF9F5',
+        tertiaryColor: '#FFFFFF', textColor: '#3D3929',
+        fontFamily: '-apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+      }
+    });
+  </script>
+  {{ end }}
 </body>
 </html>
