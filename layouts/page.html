@@ -3,14 +3,7 @@
 {{ $toc := .TableOfContents }}
 {{ $hasToc := ne ($toc | plainify | strings.TrimSpace) "" }}
 {{ $sidebar := and $isPost $hasToc }}
-{{ if $sidebar }}<div class="post-layout">{{ end }}
-{{ if $sidebar }}
-<aside class="toc-sidebar">
-  <p class="toc-sidebar-title">目录</p>
-  {{ $toc }}
-</aside>
-{{ end }}
-<article class="post">
+<article class="post{{ if $sidebar }} post-with-toc{{ end }}">
   <header class="post-header">
     {{ if $isPost }}
     <div class="post-meta">
@@ -28,8 +21,8 @@
   </header>
   {{ if $sidebar }}
   <details class="toc">
-    <summary>本文目录</summary>
-    {{ $toc }}
+    <summary id="post-toc-title">本文目录</summary>
+    {{ replace $toc `id="TableOfContents"` `id="TableOfContents" aria-labelledby="post-toc-title"` | safeHTML }}
   </details>
   {{ end }}
   <div class="content">
@@ -43,34 +36,44 @@
   {{ end }}
 </article>
 {{ if $sidebar }}
-<div class="post-spacer" aria-hidden="true"></div>
-</div>
 <script>
 (function () {
-  var links = document.querySelectorAll('.toc-sidebar a');
-  if (!links.length) return;
-  var map = {};
-  links.forEach(function (a) {
-    var id = decodeURIComponent(a.getAttribute('href') || '').slice(1);
-    map[id] = a;
-  });
-  var heads = Array.prototype.slice.call(document.querySelectorAll('.content h2[id], .content h3[id]'));
-  function update() {
-    var cur = heads[0];
-    for (var i = 0; i < heads.length; i++) {
-      if (heads[i].getBoundingClientRect().top <= 120) cur = heads[i]; else break;
-    }
-    links.forEach(function (a) { a.classList.remove('active'); });
-    var a = cur && map[cur.id];
-    if (a) {
-      a.classList.add('active');
-      var box = document.querySelector('.toc-sidebar');
-      var r = a.getBoundingClientRect(), br = box.getBoundingClientRect();
-      if (r.top < br.top + 20 || r.bottom > br.bottom - 20) a.scrollIntoView({ block: 'nearest' });
-    }
+  const directory = document.querySelector('.post-with-toc .toc');
+  const wide = window.matchMedia('(min-width: 1280px)');
+  function setDefaultLayout() {
+    directory.open = wide.matches;
   }
-  document.addEventListener('scroll', update, { passive: true });
-  update();
+  setDefaultLayout();
+  wide.addEventListener('change', setDefaultLayout);
+
+  const sections = Array.from(directory.querySelectorAll('a[href^="#"]'), (link) => ({
+    link,
+    heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+  })).filter(({ heading }) => heading);
+  let current;
+  let frame;
+
+  function update() {
+    let active;
+    for (const section of sections) {
+      if (section.heading.getBoundingClientRect().top > 120) break;
+      active = section.link;
+    }
+    if (active === current) return;
+    current?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current', 'location');
+    current = active;
+  }
+
+  function scheduleUpdate() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate);
+  scheduleUpdate();
 })();
 </script>
 {{ end }}
