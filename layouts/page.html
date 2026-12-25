@@ -20,9 +20,9 @@
     {{ end }}
   </header>
   {{ if $sidebar }}
-  <details class="toc">
-    <summary id="post-toc-title">本文目录</summary>
-    {{ replace $toc `id="TableOfContents"` `id="TableOfContents" aria-labelledby="post-toc-title"` | safeHTML }}
+  <details class="toc" open>
+    <summary>本文目录</summary>
+    {{ replace $toc `id="TableOfContents"` `id="TableOfContents" aria-label="本文目录"` | safeHTML }}
   </details>
   {{ end }}
   <div class="content">
@@ -39,9 +39,11 @@
 <script>
 (function () {
   const directory = document.querySelector('.post-with-toc .toc');
-  const wide = window.matchMedia('(min-width: 1280px)');
+  const list = directory.querySelector('nav');
+  const wide = window.matchMedia('(min-width: 1024px)');
   function setDefaultLayout() {
     directory.open = wide.matches;
+    list.scrollTop = 0;
   }
   setDefaultLayout();
   wide.addEventListener('change', setDefaultLayout);
@@ -54,15 +56,25 @@
   let frame;
 
   function update() {
-    let active;
+    let active = sections[0]?.link;
     for (const section of sections) {
       if (section.heading.getBoundingClientRect().top > 120) break;
       active = section.link;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      active = sections.at(-1)?.link;
     }
     if (active === current) return;
     current?.removeAttribute('aria-current');
     active?.setAttribute('aria-current', 'location');
     current = active;
+    if (wide.matches && current && !list.matches(':hover, :has(:focus-visible)')) {
+      const item = current.getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      if (item.top < bounds.top || item.bottom > bounds.bottom) {
+        list.scrollTop += item.top - bounds.top - (bounds.height - item.height) / 2;
+      }
+    }
   }
 
   function scheduleUpdate() {
